@@ -5,6 +5,7 @@ langchain-community
 #LangChain Core
 #Groq integration
 #Text splitting
+langchain-text-splitters
 #FAISS
 #Sentence Transformers
 #PyTorch dependencies as required by your environment
