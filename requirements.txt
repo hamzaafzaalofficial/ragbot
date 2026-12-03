@@ -1,0 +1,16 @@
+#Streamlit
+#LangChain
+#LangChain Community integrations
+langchain-community
+#LangChain Core
+#Groq integration
+#Text splitting
+#FAISS
+#Sentence Transformers
+#PyTorch dependencies as required by your environment
+#PDF processing
+pypdf
+python-dotenv
+langchain-groq
+#pypdf → actually reads PDF files.
+#langchain-community → provides loaders such as PyPDFLoader.
