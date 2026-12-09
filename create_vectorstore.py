@@ -29,6 +29,14 @@ embeddings = HuggingFaceEmbeddings(
 # Create FAISS vector store
 #Create a FAISS vector store from these documents, using this embedding model.
 #creates a searchable vector database.
+
+#so we called them vector databases,
+#because we want to do vector search, and as we created vector databases having textual contenxual embedings,
+#it means we are going to doo semantic search
+#We use a vector database to perform efficient similarity search on embeddings. 
+#When those embeddings represent the meaning of text, the similarity search becomes semantic search
+#We use a vector database to perform vector similarity search. 
+#When the stored vectors are text embeddings that capture meaning, that vector search enables semantic searc
 vectorstore = FAISS.from_documents(
     documents=chunks,
     embedding=embeddings
