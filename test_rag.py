@@ -19,19 +19,6 @@ embeddings = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
 
-
-llm = ChatGroq(
-model="openai/gpt-oss-20b",
-api_key=os.getenv("GROQ_API_KEY"),
-temperature=0
-)
-
-###task1
-response = llm.invoke("What is DevOps? Explain in one sentence.")
-print(response.content)
-
-
-
 vectorstore = FAISS.load_local(r"D:\GENAI Project\Activity\ragbot\faiss_index",embeddings,allow_dangerous_deserialization=True)
 #user queries
 query= input()
@@ -52,10 +39,31 @@ for document in results:
 
 
 
-
-
-
 context = "\n\n".join(
     document.page_content
     for document in results
 )
+
+SYSTEM_PROMPT = """You are an AI assistant.Use the provided context to answer the user's question.
+If the answer is not present in the context, state that you cannot find the information in the provided documents.
+Context:{context} Question: {query}"""
+
+
+llm = ChatGroq(
+model="openai/gpt-oss-20b",
+api_key=os.getenv("GROQ_API_KEY"),
+temperature=0
+)
+
+prompt = f"""
+Context:
+{context}
+
+Question:
+{query}
+"""
+
+
+###task1
+response = llm.invoke(prompt)
+print(response.content)
