@@ -13,13 +13,16 @@ temperature=0
 )
 
 
-from tools import calculator_tool
-tools = [calculator_tool]
+from tools import calculator_tool, knowledge_search
+#defining the tool
+tools = [calculator_tool,knowledge_search]
+#making the tool available to LLM thorugh tool binding
 llm_with_tools = llm.bind_tools(tools)
 question=input("Enter your Question?")
 
 def agent(question):
     response = llm_with_tools.invoke(question)
+    #return doesnot prints.
     return response
 
 response=agent(question)
