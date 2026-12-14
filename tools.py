@@ -31,8 +31,12 @@ retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 
 @tool
 def knowledge_search(question: str) ->str: 
-    """Use this tool to search the FAISS knowledge base and retrieve information from the indexed documents. 
-       Use it whenever the user asks questions that require information contained in the uploaded documents."""
+    """Use this tool FIRST for questions about the uploaded documents, notes, PDFs,course material, feature engineering content, EDA topics, or any information
+      that may exist in the FAISS knowledge base. Retrieve relevant document content before answering."""
+    
+#also weak """Use this tool to search the FAISS knowledge base and retrieve information from the indexed documents. 
+##         Use it whenever the user asks questions that require information contained in the uploaded documents."""
+# when ran with above , it was not slecting the tool.
 #weak one:  """use this tool for rag based problems"""
 #to define the three next statments in the tool, its not good, u will call them and thse will be loaded everytme you call them
 #so instead define them outside the function tool. but you are only calling knowledge_search tool, how wil the above functionality
