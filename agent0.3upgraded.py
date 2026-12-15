@@ -62,6 +62,8 @@ while len(response.tool_calls) > 0:
 
         print("Tool result:", tool_result)
 
+#ToolMessage is a class from langchain like SystemMessage, HumanMessage, the reason of doing it this way
+#is LangChain needs a message like this where it knows the message is from tool etc. 
         conversation.append(
             ToolMessage(
                 content=str(tool_result),
